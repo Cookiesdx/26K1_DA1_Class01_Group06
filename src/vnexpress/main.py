@@ -38,5 +38,21 @@ def main():
 
 
 if __name__ == "__main__":
+    print("\nWhat would you like to do?")
+    print("0. Exit")
+    print("1. Continue")
+    print("2. Change variable")
 
-    main()
+    choice = input("Enter your choice: ").strip()
+
+    if choice == "0":
+        print("Exiting...")
+        exit
+    elif choice == "1":
+        main()
+    elif choice == "2":
+        # Change the variable here
+        pass
+    else:
+        print("Invalid choice. Please enter 0, 1, or 2.")
+        exit
