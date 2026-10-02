@@ -5,36 +5,21 @@ from .storage import ArticleStorage
 from .crawler import VNExpressCrawler
 
 
-
 def main():
 
     client = HTTPClient()
 
-    rss = RSSBrowser(
-        client
-    )
+    rss = RSSBrowser(client)
 
-    scraper = ArticleScraper(
-        client
-    )
+    scraper = ArticleScraper(client)
 
     storage = ArticleStorage()
 
-
-    crawler = VNExpressCrawler(
-        rss,
-        scraper,
-        storage
-    )
-
+    crawler = VNExpressCrawler(rss, scraper, storage)
 
     files = crawler.crawl_all()
 
-
-    print(
-        f"Total saved: {len(files)}"
-    )
-
+    print(f"Total saved: {len(files)}")
 
 
 if __name__ == "__main__":

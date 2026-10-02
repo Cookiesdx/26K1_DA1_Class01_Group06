@@ -5,13 +5,7 @@ from .config import VNExpressConfig
 
 class VNExpressCrawler:
 
-
-    def __init__(
-        self,
-        rss,
-        scraper,
-        storage
-    ):
+    def __init__(self, rss, scraper, storage):
 
         self.rss = rss
 
@@ -19,124 +13,54 @@ class VNExpressCrawler:
 
         self.storage = storage
 
-
-
-    def crawl_all(
-        self,
-        delay=1
-    ):
+    def crawl_all(self, delay=1):
 
         saved = []
 
-
         for category in VNExpressConfig.RSS_CATEGORIES:
 
-            print(
-                f"[{category}]"
-            )
+            print(f"[{category}]")
 
-
-            articles = (
-                self.rss.fetch_category(
-                    category
-                )
-            )
-
+            articles = self.rss.fetch_category(category)
 
             for item in articles:
 
                 try:
 
-                    article = (
-                        self.scraper.scrape(
-                            item["url"]
-                        )
-                    )
+                    article = self.scraper.scrape(item["url"])
 
+                    path = self.storage.save(article, category)
 
-                    path = (
-                        self.storage.save(
-                            article,
-                            category
-                        )
-                    )
+                    saved.append(path)
 
+                    print("saved:", path)
 
-                    saved.append(
-                        path
-                    )
-
-
-                    print(
-                        "saved:",
-                        path
-                    )
-
-
-                    time.sleep(
-                        delay
-                    )
-
+                    time.sleep(delay)
 
                 except Exception as e:
 
-                    print(
-                        "error:",
-                        e
-                    )
-
+                    print("error:", e)
 
         return saved
 
-    def crawl_specific(
-        self,
-        url,
-        category="unspecified",
-        delay=1
-    ):
-    # Crawl specific page with provided url, optional category
+    def crawl_specific(self, url, category="unspecified", delay=1):
+        # Crawl specific page with provided url, optional category
         saved = []
-
 
         try:
 
-            article = (
-                self.scraper.scrape(
-                    url
-                )
-            )
+            article = self.scraper.scrape(url)
 
+            path = self.storage.save(article, category)
 
-            path = (
-                self.storage.save(
-                    article,
-                    category
-                )
-            )
+            saved.append(path)
 
+            print("saved:", path)
 
-            saved.append(
-                path
-            )
-
-
-            print(
-                "saved:",
-                path
-            )
-
-
-            time.sleep(
-                delay
-            )
-
+            time.sleep(delay)
 
         except Exception as e:
 
-            print(
-                "error:",
-                e
-            )
-
+            print("error:", e)
 
         return saved
