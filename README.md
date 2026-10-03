@@ -1,1 +1,1 @@
-# 26K1_DA1_Class01_Group06
+# Xây dựng mô hình tóm tắt văn bản Tiếng việt
