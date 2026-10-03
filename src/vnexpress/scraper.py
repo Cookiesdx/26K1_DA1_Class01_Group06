@@ -34,7 +34,7 @@ class ArticleScraper:
 
         if not article:
 
-            raise RuntimeError("Missing article body")
+            raise RuntimeError(f"Missing article body for article: {url}")
 
         title = self.get_text(soup, "h1.title-detail")
 

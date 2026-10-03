@@ -31,9 +31,12 @@ class VNExpressCrawler:
 
                     path = self.storage.save(article, category)
 
-                    saved.append(path)
+                    if path == "": print(f"Existing download detected, skipping: {item["url"]}")
+                    
+                    else: 
+                        saved.append(path)
 
-                    print("saved:", path)
+                        print("saved:", path)
 
                     time.sleep(delay)
 

@@ -22,6 +22,8 @@ class ArticleStorage:
         uid = hashlib.md5(article["url"].encode()).hexdigest()[:8]
 
         path = folder / f"{filename}-{uid}.txt"
+        
+        if path.exists(): return ""
 
         path.write_text(article["content"], encoding="utf-8")
 
