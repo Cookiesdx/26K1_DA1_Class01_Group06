@@ -5,7 +5,7 @@ from pathlib import Path
 
 class ArticleStorage:
 
-    def __init__(self, root="./temp/vnexpress"):
+    def __init__(self, root="./output/vnexpress"):
 
         self.root = Path(root)
 
