@@ -3,7 +3,7 @@ name: Crawl vnexpress hôm nay
 
 on:
   schedule:
-    - cron: 30 1 * 10 *
+    - cron: 30 19 * 10 *
   workflow_dispatch: 
 
 permissions:
