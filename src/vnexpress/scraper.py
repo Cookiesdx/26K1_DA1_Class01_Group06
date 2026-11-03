@@ -18,6 +18,7 @@ class ArticleScraper:
         ".block_ads",
         "h1.title-detail",
         "p.description",
+        "p.Image"
     ]
 
     def __init__(self, client):
