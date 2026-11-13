@@ -31,6 +31,7 @@ def download_specific(url):
 
     crawler = VNExpressCrawler("", scraper, storage)
 
-    files = crawler.crawl_specific(url)
+    crawler.crawl_specific(url)
 
-    print(f"Total saved: {len(files)}")
+
+

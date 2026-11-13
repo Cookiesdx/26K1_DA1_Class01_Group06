@@ -48,7 +48,6 @@ class VNExpressCrawler:
 
     def crawl_specific(self, url, category="unspecified", delay=1):
         # Crawl specific page with provided url, optional category
-        saved = []
 
         try:
 
@@ -56,14 +55,10 @@ class VNExpressCrawler:
 
             path = self.storage.save(article, category)
 
-            saved.append(path)
-
             print("saved:", path)
-
-            time.sleep(delay)
 
         except Exception as e:
 
             print("error:", e)
 
-        return saved
+        return path
