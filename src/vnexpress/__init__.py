@@ -31,7 +31,7 @@ def download_specific(url):
 
     crawler = VNExpressCrawler("", scraper, storage)
 
-    crawler.crawl_specific(url)
+    return crawler.crawl_specific(url)
 
 
 
