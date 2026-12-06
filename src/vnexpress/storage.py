@@ -11,19 +11,24 @@ class ArticleStorage:
 
         self.root.mkdir(parents=True, exist_ok=True)
 
-    def save(self, article, category):
+    def path_for(self, article, category):
 
         folder = self.root / category
-
-        folder.mkdir(parents=True, exist_ok=True)
 
         filename = self.clean_filename(article["title"])
 
         uid = hashlib.md5(article["url"].encode()).hexdigest()[:8]
 
-        path = folder / f"{filename}-{uid}.txt"
-        
-        if path.exists(): return ""
+        return folder / f"{filename}-{uid}.txt"
+
+    def save(self, article, category):
+
+        path = self.path_for(article, category)
+
+        path.parent.mkdir(parents=True, exist_ok=True)
+
+        if path.exists():
+            return path
 
         path.write_text(article["content"], encoding="utf-8")
 
